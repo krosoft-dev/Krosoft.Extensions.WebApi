@@ -145,6 +145,47 @@ public class HttpContextExtensionsTests
         Check.That(errorDto.Errors).ContainsExactly("Exception of type 'System.Exception' was thrown.");
     }
 
+    [TestMethod]
+    public async Task HandleExceptionAsync_AvecDetailsInternesActives_AjouteLeMessageDeLExceptionRacine()
+    {
+        var exception = new KrosoftTechnicalException("Échec de l'enregistrement.",
+                                                      new InvalidOperationException("Wrapper",
+                                                                                    new Exception("violates foreign key constraint \"fk_test\"")));
+        var context = CreateMockHttpContext();
+
+        await context.HandleExceptionAsync(exception, true);
+
+        var errorDto = JsonConvert.DeserializeObject<ErrorDto>(GetResponseBody(context));
+
+        Check.That(errorDto!.Errors).ContainsExactly("Échec de l'enregistrement.", "violates foreign key constraint \"fk_test\"");
+    }
+
+    [TestMethod]
+    public async Task HandleExceptionAsync_SansDetailsInternes_NExposePasLExceptionRacine()
+    {
+        var exception = new Exception("Échec de l'enregistrement.", new Exception("violates foreign key constraint \"fk_test\""));
+        var context = CreateMockHttpContext();
+
+        await context.HandleExceptionAsync(exception);
+
+        var errorDto = JsonConvert.DeserializeObject<ErrorDto>(GetResponseBody(context));
+
+        Check.That(errorDto!.Errors).ContainsExactly("Échec de l'enregistrement.");
+    }
+
+    [TestMethod]
+    public async Task HandleExceptionAsync_AvecDetailsInternesSansInnerException_NeDupliquePasLeMessage()
+    {
+        var exception = new Exception("Test exception");
+        var context = CreateMockHttpContext();
+
+        await context.HandleExceptionAsync(exception, true);
+
+        var errorDto = JsonConvert.DeserializeObject<ErrorDto>(GetResponseBody(context));
+
+        Check.That(errorDto!.Errors).ContainsExactly("Test exception");
+    }
+
     private static HttpContext CreateMockHttpContext()
     {
         var context = new DefaultHttpContext();

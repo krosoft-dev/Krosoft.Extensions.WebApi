@@ -12,7 +12,8 @@ namespace Krosoft.Extensions.WebApi.Extensions;
 public static class HttpContextExtensions
 {
     public static Task HandleExceptionAsync(this HttpContext context,
-                                            Exception ex)
+                                            Exception ex,
+                                            bool includeInnerExceptionDetails = false)
     {
         var status = HttpStatusCode.InternalServerError;
         var errors = new HashSet<string>();
@@ -20,6 +21,15 @@ public static class HttpContextExtensions
         if (!string.IsNullOrEmpty(ex.Message))
         {
             errors.Add(ex.Message);
+        }
+
+        if (includeInnerExceptionDetails)
+        {
+            var baseException = ex.GetBaseException();
+            if (!ReferenceEquals(baseException, ex) && !string.IsNullOrEmpty(baseException.Message))
+            {
+                errors.Add(baseException.Message);
+            }
         }
 
         switch (ex)
