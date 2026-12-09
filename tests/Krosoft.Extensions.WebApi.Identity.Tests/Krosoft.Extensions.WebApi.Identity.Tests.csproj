@@ -4,10 +4,10 @@
 		<PackageReference Include="Krosoft.Extensions.Testing" Version="2026.12.4.14676" />
 	</ItemGroup>
 	<ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
-		<PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.15" />
+		<PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.16" />
 	</ItemGroup>
 	<ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
-		<PackageReference Include="System.Security.Cryptography.Xml" Version="11.0.0" />
+		<PackageReference Include="System.Security.Cryptography.Xml" Version="11.0.1" />
 	</ItemGroup>
 	<ItemGroup>
 		<ProjectReference Include="..\..\src\Krosoft.Extensions.WebApi.Identity\Krosoft.Extensions.WebApi.Identity.csproj" />
