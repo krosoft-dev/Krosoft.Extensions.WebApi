@@ -15,7 +15,7 @@
 		<PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.1" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="Krosoft.Extensions.Core" Version="2026.11.27.14276" />
+		<PackageReference Include="Krosoft.Extensions.Core" Version="2026.12.9.14841" />
 		<PackageReference Include="Krosoft.Extensions.Identity" Version="2026.11.28.14320" />
 		<PackageReference Include="Krosoft.Extensions.Identity.Abstractions" Version="2026.11.28.14320" />
 	</ItemGroup>
